@@ -1,0 +1,48 @@
+export interface Category {
+  id: number | string;
+  name: string;
+}
+
+export interface Product {
+  id: number | string;
+  name: string;
+  price: number;
+  category: Category;
+}
+
+
+export type Role = "ADMIN" | "CUSTOMER";
+
+export class User {
+  constructor(
+    public id: number | string,
+    public username: string,
+    public email: string,
+    public role: Role
+  ) {}
+}
+
+
+export class Cart {
+  private items: CartItem[] = [];
+
+  addItem(product: Product, quantity: number): void {
+    // Uso de .some() conforme o desafio
+    const itemExists = this.items.some(item => item.product.id === product.id);
+
+    if (itemExists) {
+      const existingItem = this.items.find(item => item.product.id === product.id);
+      if (existingItem) existingItem.quantity += quantity; // Lógica de acúmulo
+    } else {
+      this.items.push({ product, quantity });
+    }
+  }
+
+  getTotalItems(): number {
+    return this.items.reduce((total, item) => total + item.quantity, 0); // Uso de .reduce()
+  }
+
+  getFinalPrice(): number {
+    return this.items.reduce((total, item) => total + (item.product.price * item.quantity), 0);
+  }
+}
